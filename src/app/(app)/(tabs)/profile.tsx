@@ -46,7 +46,7 @@ export default function ProfileScreen() {
       setTxCount(transactions.length);
       setError('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load your profile.');
+      setError(err instanceof Error ? err.message : 'Không thể tải hồ sơ của bạn.');
     }
   }, [userId]);
 
@@ -70,14 +70,14 @@ export default function ProfileScreen() {
       setConfirmOpen(false);
       router.replace('/');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not sign out.');
+      setError(err instanceof Error ? err.message : 'Không thể đăng xuất.');
       setConfirmOpen(false);
     } finally {
       setSigningOut(false);
     }
   };
 
-  const displayName = profile?.full_name?.trim() || 'Wallet member';
+  const displayName = profile?.full_name?.trim() || 'Thành viên ví';
   const username = (profile?.email ?? session?.user.email ?? '').replace('@miaoda.com', '');
   const initials = displayName
     .split(' ')
@@ -104,7 +104,7 @@ export default function ProfileScreen() {
         }}
         contentInsetAdjustmentBehavior="automatic"
       >
-        <Text className="text-2xl font-bold tracking-tight text-foreground">Profile</Text>
+        <Text className="text-2xl font-bold tracking-tight text-foreground">Hồ sơ</Text>
 
         <View className="mt-5 items-center gap-3 rounded-2xl border border-border bg-card p-6">
           <View className="h-20 w-20 items-center justify-center rounded-full bg-primary">
@@ -118,7 +118,7 @@ export default function ProfileScreen() {
             <View className="flex-row items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1">
               <ShieldCheck size={12} className="text-accent" />
               <Text className="text-[11px] font-semibold uppercase tracking-wider text-accent">
-                Administrator
+                Quản trị viên
               </Text>
             </View>
           ) : null}
@@ -128,24 +128,24 @@ export default function ProfileScreen() {
           <View className="flex-1 items-center gap-1 rounded-xl border border-border bg-card py-4">
             <CreditCard size={16} className="text-muted-foreground" />
             <Text className="text-lg font-bold text-foreground">{cardCount}</Text>
-            <Text className="text-[11px] text-muted-foreground">Cards</Text>
+            <Text className="text-[11px] text-muted-foreground">Thẻ</Text>
           </View>
           <View className="flex-1 items-center gap-1 rounded-xl border border-border bg-card py-4">
             <Receipt size={16} className="text-muted-foreground" />
             <Text className="text-lg font-bold text-foreground">{txCount}</Text>
-            <Text className="text-[11px] text-muted-foreground">Transactions</Text>
+            <Text className="text-[11px] text-muted-foreground">Giao dịch</Text>
           </View>
         </View>
 
         <View className="mt-6 overflow-hidden rounded-2xl border border-border bg-card">
           <MenuRow
             icon={Pencil}
-            label="Edit profile"
+            label="Sửa hồ sơ"
             onPress={() => router.push('/(app)/profile/edit')}
           />
           <MenuRow
             icon={Settings}
-            label="Settings"
+            label="Cài đặt"
             onPress={() => router.push('/(app)/profile/settings')}
             last
           />
@@ -158,24 +158,24 @@ export default function ProfileScreen() {
           className="mt-6 flex-row items-center justify-center gap-2 rounded-xl border border-destructive/30 bg-destructive/5 py-3 active:opacity-70"
         >
           <LogOut size={15} className="text-destructive" />
-          <Text className="text-sm font-semibold text-destructive">Sign out</Text>
+          <Text className="text-sm font-semibold text-destructive">Đăng xuất</Text>
         </Pressable>
       </ScrollView>
 
       <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Sign out of Pocket Wallet?</AlertDialogTitle>
+            <AlertDialogTitle>Đăng xuất khỏi Pocket Wallet?</AlertDialogTitle>
             <AlertDialogDescription>
-              Your cards and transactions stay safe. You can sign back in any time.
+              Thẻ và giao dịch của bạn vẫn được giữ an toàn. Bạn có thể đăng nhập lại bất cứ lúc nào.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={signingOut}>
-              <Text>Cancel</Text>
+              <Text>Hủy</Text>
             </AlertDialogCancel>
             <AlertDialogAction onPress={handleSignOut} disabled={signingOut}>
-              <Text>Sign out</Text>
+              <Text>Đăng xuất</Text>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

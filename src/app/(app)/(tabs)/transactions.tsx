@@ -41,7 +41,7 @@ export default function TransactionsScreen() {
       setTransactions(rows);
       setError('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load your activity.');
+      setError(err instanceof Error ? err.message : 'Không thể tải lịch sử giao dịch.');
     }
   }, []);
 
@@ -117,13 +117,13 @@ export default function TransactionsScreen() {
     <View className="gap-5 pb-4">
       <View className="flex-row items-center justify-between">
         <View>
-          <Text className="text-2xl font-bold tracking-tight text-foreground">Activity</Text>
-          <Text className="text-sm text-muted-foreground">Your spending at a glance</Text>
+          <Text className="text-2xl font-bold tracking-tight text-foreground">Giao dịch</Text>
+          <Text className="text-sm text-muted-foreground">Tổng quan chi tiêu của bạn</Text>
         </View>
         <Pressable
           onPress={() => router.push('/(app)/transactions/new')}
           className="h-11 w-11 items-center justify-center rounded-full bg-primary active:opacity-80"
-          accessibilityLabel="Add a transaction"
+          accessibilityLabel="Thêm giao dịch"
         >
           <Plus size={20} className="text-primary-foreground" />
         </Pressable>
@@ -133,7 +133,7 @@ export default function TransactionsScreen() {
         <Pressable
           onPress={() => setMonth((prev) => addMonths(prev, -1))}
           className="h-9 w-9 items-center justify-center rounded-lg active:opacity-60"
-          accessibilityLabel="Previous month"
+          accessibilityLabel="Tháng trước"
         >
           <ChevronLeft size={18} className="text-foreground" />
         </Pressable>
@@ -141,34 +141,34 @@ export default function TransactionsScreen() {
         <Pressable
           onPress={() => setMonth((prev) => addMonths(prev, 1))}
           className="h-9 w-9 items-center justify-center rounded-lg active:opacity-60"
-          accessibilityLabel="Next month"
+          accessibilityLabel="Tháng sau"
         >
           <ChevronRight size={18} className="text-foreground" />
         </Pressable>
       </View>
 
       <View className="flex-row gap-3">
-        <StatTile label="Spent" value={formatCurrency(totals.spent)} tone="default" />
-        <StatTile label="Received" value={formatCurrency(totals.income)} tone="accent" />
-        <StatTile label="Net" value={formatCurrency(totals.net, { signed: true })} tone="default" />
+        <StatTile label="Đã chi" value={formatCurrency(totals.spent)} tone="default" />
+        <StatTile label="Đã nhận" value={formatCurrency(totals.income)} tone="accent" />
+        <StatTile label="Chênh lệch" value={formatCurrency(totals.net, { signed: true })} tone="default" />
       </View>
 
       <View className="rounded-2xl border border-border bg-card p-4">
         <Text className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-          Last 6 months
+          6 tháng gần đây
         </Text>
         <MonthlyBars data={monthlyTotals} activeIndex={5} />
       </View>
 
       <View className="rounded-2xl border border-border bg-card p-4">
         <Text className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-          Spending by category
+          Chi tiêu theo danh mục
         </Text>
         <CategoryBreakdown data={categoryTotals} total={totals.spent} />
       </View>
 
       <Text className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-        Transactions
+        Giao dịch
       </Text>
     </View>
   );
@@ -201,14 +201,14 @@ export default function TransactionsScreen() {
           <View className="items-center gap-3 py-10">
             <Text className="text-center text-sm text-destructive">{error}</Text>
             <Pressable onPress={onRefresh} className="rounded-lg bg-primary px-5 py-2.5">
-              <Text className="text-sm font-semibold text-primary-foreground">Retry</Text>
+              <Text className="text-sm font-semibold text-primary-foreground">Thử lại</Text>
             </Pressable>
           </View>
         ) : (
           <EmptyState
             icon={Receipt}
-            title="No transactions this month"
-            description="Record a payment, income or refund to start tracking your spending."
+            title="Chưa có giao dịch trong tháng này"
+            description="Ghi lại một khoản thanh toán, thu nhập hoặc hoàn tiền để bắt đầu theo dõi chi tiêu."
             action={
               <Pressable
                 onPress={() => router.push('/(app)/transactions/new')}
@@ -216,7 +216,7 @@ export default function TransactionsScreen() {
               >
                 <Plus size={16} className="text-primary-foreground" />
                 <Text className="text-sm font-semibold text-primary-foreground">
-                  Add transaction
+                  Thêm giao dịch
                 </Text>
               </Pressable>
             }

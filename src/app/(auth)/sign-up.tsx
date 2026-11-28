@@ -34,23 +34,23 @@ export default function SignUpScreen() {
     const trimmedUsername = username.trim().toLowerCase();
 
     if (!trimmedName) {
-      setError('Enter your full name.');
+      setError('Vui lòng nhập họ và tên.');
       return;
     }
     if (!USERNAME_PATTERN.test(trimmedUsername)) {
-      setError('Username must be 3-20 characters using letters, numbers or underscore.');
+      setError('Tên đăng nhập phải từ 3-20 ký tự, chỉ gồm chữ, số hoặc dấu gạch dưới.');
       return;
     }
     if (password.length < 6) {
-      setError('Password must be at least 6 characters.');
+      setError('Mật khẩu phải có ít nhất 6 ký tự.');
       return;
     }
     if (password !== confirmPassword) {
-      setError('Passwords do not match.');
+      setError('Mật khẩu nhập lại không khớp.');
       return;
     }
     if (!agreed) {
-      setError('Please accept the User Agreement and Privacy Policy.');
+      setError('Vui lòng đồng ý với Điều khoản sử dụng và Chính sách bảo mật.');
       return;
     }
 
@@ -67,7 +67,7 @@ export default function SignUpScreen() {
       if (signUpError) {
         setError(
           signUpError.message.toLowerCase().includes('already')
-            ? 'That username is already taken. Try another one.'
+            ? 'Tên đăng nhập này đã được sử dụng. Hãy chọn tên khác.'
             : signUpError.message
         );
         return;
@@ -76,10 +76,10 @@ export default function SignUpScreen() {
       if (data.session) {
         router.replace('/');
       } else {
-        setNotice('Account created. Check your inbox to confirm your email, then sign in.');
+        setNotice('Đã tạo tài khoản. Hãy kiểm tra email để xác nhận, sau đó đăng nhập.');
       }
     } catch {
-      setError('Something went wrong. Please try again.');
+      setError('Đã có lỗi xảy ra. Vui lòng thử lại.');
     } finally {
       setLoading(false);
     }
@@ -97,21 +97,21 @@ export default function SignUpScreen() {
       >
         <View className="mb-8 gap-2">
           <Text className="text-3xl font-extrabold tracking-tight text-foreground">
-            Create your wallet
+            Tạo ví của bạn
           </Text>
           <Text className="text-base text-muted-foreground">
-            One account for all your cards, tickets and passes.
+            Một tài khoản cho mọi thẻ, vé và giấy tờ của bạn.
           </Text>
         </View>
 
         <View className="gap-4">
           <View className="gap-2">
-            <Text className="text-sm font-medium text-foreground">Full name</Text>
+            <Text className="text-sm font-medium text-foreground">Họ và tên</Text>
             <View className="flex-row items-center gap-2 rounded-xl border border-input bg-card px-3">
               <UserRound size={16} className="text-muted-foreground" />
               <TextInput
                 className="h-12 flex-1 text-base text-foreground"
-                placeholder="Alex Nguyen"
+                placeholder="Nguyễn Văn A"
                 placeholderTextColor="#8A9499"
                 value={fullName}
                 onChangeText={setFullName}
@@ -122,12 +122,12 @@ export default function SignUpScreen() {
           </View>
 
           <View className="gap-2">
-            <Text className="text-sm font-medium text-foreground">Username</Text>
+            <Text className="text-sm font-medium text-foreground">Tên đăng nhập</Text>
             <View className="flex-row items-center gap-2 rounded-xl border border-input bg-card px-3">
               <User size={16} className="text-muted-foreground" />
               <TextInput
                 className="h-12 flex-1 text-base text-foreground"
-                placeholder="alex_nguyen"
+                placeholder="nguyen_van_a"
                 placeholderTextColor="#8A9499"
                 value={username}
                 onChangeText={setUsername}
@@ -142,12 +142,12 @@ export default function SignUpScreen() {
           </View>
 
           <View className="gap-2">
-            <Text className="text-sm font-medium text-foreground">Password</Text>
+            <Text className="text-sm font-medium text-foreground">Mật khẩu</Text>
             <View className="flex-row items-center gap-2 rounded-xl border border-input bg-card px-3">
               <Lock size={16} className="text-muted-foreground" />
               <TextInput
                 className="h-12 flex-1 text-base text-foreground"
-                placeholder="At least 6 characters"
+                placeholder="Ít nhất 6 ký tự"
                 placeholderTextColor="#8A9499"
                 value={password}
                 onChangeText={setPassword}
@@ -159,7 +159,7 @@ export default function SignUpScreen() {
               <Pressable
                 onPress={() => setShowPassword((prev) => !prev)}
                 hitSlop={12}
-                accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+                accessibilityLabel={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
               >
                 {showPassword ? (
                   <EyeOff size={17} className="text-muted-foreground" />
@@ -171,12 +171,12 @@ export default function SignUpScreen() {
           </View>
 
           <View className="gap-2">
-            <Text className="text-sm font-medium text-foreground">Confirm password</Text>
+            <Text className="text-sm font-medium text-foreground">Xác nhận mật khẩu</Text>
             <View className="flex-row items-center gap-2 rounded-xl border border-input bg-card px-3">
               <Lock size={16} className="text-muted-foreground" />
               <TextInput
                 className="h-12 flex-1 text-base text-foreground"
-                placeholder="Repeat your password"
+                placeholder="Nhập lại mật khẩu"
                 placeholderTextColor="#8A9499"
                 value={confirmPassword}
                 onChangeText={setConfirmPassword}
@@ -205,8 +205,8 @@ export default function SignUpScreen() {
               {agreed ? <Check size={13} color="#FFFFFF" /> : null}
             </View>
             <Text className="flex-1 text-xs leading-5 text-muted-foreground">
-              I agree to the User Agreement and Privacy Policy. My card details are stored securely
-              and only visible to me.
+              Tôi đồng ý với Điều khoản sử dụng và Chính sách bảo mật. Thông tin thẻ của tôi được
+              lưu trữ an toàn và chỉ mình tôi nhìn thấy.
             </Text>
           </Pressable>
 
@@ -222,15 +222,15 @@ export default function SignUpScreen() {
             {loading ? (
               <ActivityIndicator size="small" color="#FFFFFF" />
             ) : (
-              <Text className="text-base font-semibold text-primary-foreground">Create account</Text>
+              <Text className="text-base font-semibold text-primary-foreground">Tạo tài khoản</Text>
             )}
           </Pressable>
         </View>
 
         <View className="mt-8 flex-row items-center justify-center gap-1">
-          <Text className="text-sm text-muted-foreground">Already have an account?</Text>
+          <Text className="text-sm text-muted-foreground">Đã có tài khoản?</Text>
           <Pressable hitSlop={8} onPress={() => router.push('/(auth)/sign-in')}>
-            <Text className="text-sm font-semibold text-foreground">Sign in</Text>
+            <Text className="text-sm font-semibold text-foreground">Đăng nhập</Text>
           </Pressable>
         </View>
       </ScrollView>

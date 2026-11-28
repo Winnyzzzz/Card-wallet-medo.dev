@@ -18,7 +18,7 @@ export function ScreenHeader({ title, subtitle, showBack = false, right }: Scree
         <Pressable
           onPress={() => router.back()}
           className="h-10 w-10 items-center justify-center rounded-full bg-secondary active:opacity-70"
-          accessibilityLabel="Go back"
+          accessibilityLabel="Quay lại"
         >
           <ArrowLeft size={18} className="text-foreground" />
         </Pressable>

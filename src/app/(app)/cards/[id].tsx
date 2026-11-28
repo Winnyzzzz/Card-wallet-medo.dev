@@ -49,9 +49,9 @@ export default function CardDetailScreen() {
     try {
       const row = await getCard(id);
       setCard(row);
-      setError(row ? '' : 'This card is no longer in your wallet.');
+      setError(row ? '' : 'Thẻ này không còn trong ví của bạn.');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load this card.');
+      setError(err instanceof Error ? err.message : 'Không thể tải thẻ này.');
     }
   }, [id]);
 
@@ -75,7 +75,7 @@ export default function CardDetailScreen() {
       await setCardPinned(card.id, !card.is_pinned);
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not update this card.');
+      setError(err instanceof Error ? err.message : 'Không thể cập nhật thẻ này.');
     } finally {
       setBusy(false);
     }
@@ -89,7 +89,7 @@ export default function CardDetailScreen() {
       setConfirmOpen(false);
       router.back();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not delete this card.');
+      setError(err instanceof Error ? err.message : 'Không thể xóa thẻ này.');
       setConfirmOpen(false);
     } finally {
       setBusy(false);
@@ -107,10 +107,10 @@ export default function CardDetailScreen() {
   if (!card) {
     return (
       <Screen>
-        <ScreenHeader title="Card details" showBack />
+        <ScreenHeader title="Chi tiết thẻ" showBack />
         <View className="items-center gap-3 px-6 py-16">
           <Text className="text-center text-sm text-destructive">
-            {error || 'This card is no longer in your wallet.'}
+            {error || 'Thẻ này không còn trong ví của bạn.'}
           </Text>
         </View>
       </Screen>
@@ -124,13 +124,13 @@ export default function CardDetailScreen() {
   return (
     <Screen>
       <ScreenHeader
-        title="Card details"
+        title="Chi tiết thẻ"
         showBack
         right={
           <Pressable
             onPress={() => router.push(`/(app)/cards/edit/${card.id}`)}
             className="h-10 w-10 items-center justify-center rounded-full bg-secondary active:opacity-70"
-            accessibilityLabel="Edit card"
+            accessibilityLabel="Sửa thẻ"
           >
             <Pencil size={17} className="text-foreground" />
           </Pressable>
@@ -153,13 +153,13 @@ export default function CardDetailScreen() {
             <Eye size={15} className="text-muted-foreground" />
           )}
           <Text className="text-sm font-medium text-foreground">
-            {revealed ? 'Hide card number' : 'Show card number'}
+            {revealed ? 'Ẩn số thẻ' : 'Hiện số thẻ'}
           </Text>
         </Pressable>
 
         <View className="mt-6 items-center gap-4 rounded-2xl border border-border bg-card p-5">
           <Text className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-            Scan to use
+            Quét để sử dụng
           </Text>
           <View className="rounded-xl bg-white p-3">
             <QRCode value={codeValue} size={168} color="#0B1220" backgroundColor="#FFFFFF" />
@@ -168,27 +168,27 @@ export default function CardDetailScreen() {
             <Barcode value={codeValue} height={56} />
           </View>
           <Text className="text-center text-xs text-muted-foreground">
-            Show this code at the checkout or entrance to be scanned.
+            Đưa mã này cho nhân viên quét khi thanh toán hoặc vào cổng.
           </Text>
         </View>
 
         <View className="mt-6 rounded-2xl border border-border bg-card">
-          <InfoRow label="Type" value={meta.label} icon={Icon} />
-          <InfoRow label="Issuer" value={card.issuer || '—'} />
+          <InfoRow label="Loại thẻ" value={meta.label} icon={Icon} />
+          <InfoRow label="Nhà phát hành" value={card.issuer || '—'} />
           <InfoRow
-            label="Card number"
+            label="Số thẻ"
             value={revealed ? groupCardNumber(card.card_number) || '—' : maskCardNumber(card.card_number)}
           />
-          <InfoRow label="Holder" value={card.holder_name || '—'} />
-          <InfoRow label="Expires" value={card.expiry_date || '—'} />
-          <InfoRow label="Balance" value={formatCurrency(Number(card.balance))} />
-          <InfoRow label="Added" value={formatDate(card.created_at)} last />
+          <InfoRow label="Chủ thẻ" value={card.holder_name || '—'} />
+          <InfoRow label="Hết hạn" value={card.expiry_date || '—'} />
+          <InfoRow label="Số dư" value={formatCurrency(Number(card.balance))} />
+          <InfoRow label="Ngày thêm" value={formatDate(card.created_at)} last />
         </View>
 
         {card.notes ? (
           <View className="mt-4 rounded-2xl border border-border bg-card p-4">
             <Text className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-              Notes
+              Ghi chú
             </Text>
             <Text className="mt-2 text-sm leading-5 text-foreground">{card.notes}</Text>
           </View>
@@ -207,7 +207,7 @@ export default function CardDetailScreen() {
             <Pin size={15} className="text-muted-foreground" />
           )}
           <Text className="text-sm font-medium text-foreground">
-            {card.is_pinned ? 'Unpin from top of wallet' : 'Pin to top of wallet'}
+            {card.is_pinned ? 'Bỏ ghim khỏi đầu ví' : 'Ghim lên đầu ví'}
           </Text>
         </Pressable>
 
@@ -223,17 +223,17 @@ export default function CardDetailScreen() {
       <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove this card?</AlertDialogTitle>
+            <AlertDialogTitle>Xóa thẻ này?</AlertDialogTitle>
             <AlertDialogDescription>
               {card.name} will be removed from your wallet. Past transactions stay in your history.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={busy}>
-              <Text>Cancel</Text>
+              <Text>Hủy</Text>
             </AlertDialogCancel>
             <AlertDialogAction onPress={handleDelete} disabled={busy}>
-              <Text>Remove</Text>
+              <Text>Xóa</Text>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

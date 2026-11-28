@@ -34,7 +34,7 @@ export default function OffersScreen() {
       setSavedIds(savedRows.map((row) => row.offer_id));
       setError('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load offers.');
+      setError(err instanceof Error ? err.message : 'Không thể tải danh sách ưu đãi.');
     }
   }, []);
 
@@ -73,7 +73,7 @@ export default function OffersScreen() {
           setSavedIds((prev) => [...prev, offerId]);
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Could not update your saved offers.');
+        setError(err instanceof Error ? err.message : 'Không thể cập nhật ưu đãi đã lưu.');
       } finally {
         setPendingId(null);
       }
@@ -89,9 +89,9 @@ export default function OffersScreen() {
   const header = (
     <View className="gap-5 pb-4">
       <View>
-        <Text className="text-2xl font-bold tracking-tight text-foreground">Offers</Text>
+        <Text className="text-2xl font-bold tracking-tight text-foreground">Ưu đãi</Text>
         <Text className="text-sm text-muted-foreground">
-          {savedIds.length} saved {savedIds.length === 1 ? 'offer' : 'offers'}
+          {savedIds.length} ưu đãi đã lưu
         </Text>
       </View>
 
@@ -111,7 +111,7 @@ export default function OffersScreen() {
                 : 'text-sm font-medium text-muted-foreground'
             }
           >
-            All offers
+            Tất cả ưu đãi
           </Text>
         </Pressable>
         <Pressable
@@ -129,7 +129,7 @@ export default function OffersScreen() {
                 : 'text-sm font-medium text-muted-foreground'
             }
           >
-            Saved
+            Đã lưu
           </Text>
         </Pressable>
       </View>
@@ -172,17 +172,17 @@ export default function OffersScreen() {
           <View className="items-center gap-3 py-10">
             <Text className="text-center text-sm text-destructive">{error}</Text>
             <Pressable onPress={onRefresh} className="rounded-lg bg-primary px-5 py-2.5">
-              <Text className="text-sm font-semibold text-primary-foreground">Retry</Text>
+              <Text className="text-sm font-semibold text-primary-foreground">Thử lại</Text>
             </Pressable>
           </View>
         ) : (
           <EmptyState
             icon={Tag}
-            title={tab === 'saved' ? 'No saved offers yet' : 'No offers available'}
+            title={tab === 'saved' ? 'Chưa có ưu đãi nào được lưu' : 'Chưa có ưu đãi nào'}
             description={
               tab === 'saved'
-                ? 'Tap the bookmark on any offer to keep it in your wallet.'
-                : 'Check back soon for new deals and promo codes.'
+                ? 'Nhấn biểu tượng dấu trang trên ưu đãi để lưu vào ví.'
+                : 'Hãy quay lại sau để xem ưu đãi và mã giảm giá mới.'
             }
           />
         )
@@ -225,7 +225,7 @@ function OfferRow({
           {offer.title}
         </Text>
         <Text className="mt-1 text-[11px] text-muted-foreground">
-          Valid until {formatDate(offer.valid_until)}
+          Có hiệu lực đến {formatDate(offer.valid_until)}
         </Text>
       </View>
       <Pressable
@@ -233,7 +233,7 @@ function OfferRow({
         disabled={pending}
         hitSlop={10}
         className="h-9 w-9 items-center justify-center rounded-full bg-secondary active:opacity-70"
-        accessibilityLabel={saved ? 'Remove from saved offers' : 'Save offer'}
+        accessibilityLabel={saved ? 'Bỏ lưu ưu đãi' : 'Lưu ưu đãi'}
       >
         {pending ? (
           <ActivityIndicator size="small" className="text-muted-foreground" />

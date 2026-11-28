@@ -55,7 +55,7 @@ export default function NewTransactionScreen() {
   const handleSubmit = async () => {
     const value = Number(amount);
     if (!amount || Number.isNaN(value) || value <= 0) {
-      setError('Enter an amount greater than zero.');
+      setError('Vui lòng nhập số tiền lớn hơn 0.');
       return;
     }
 
@@ -76,7 +76,7 @@ export default function NewTransactionScreen() {
       });
       router.back();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not save this transaction.');
+      setError(err instanceof Error ? err.message : 'Không thể lưu giao dịch này.');
     } finally {
       setSaving(false);
     }
@@ -84,7 +84,7 @@ export default function NewTransactionScreen() {
 
   return (
     <Screen>
-      <ScreenHeader title="New transaction" subtitle="Record a payment, income or refund" showBack />
+      <ScreenHeader title="Thêm giao dịch" subtitle="Ghi lại thanh toán, thu nhập hoặc hoàn tiền" showBack />
       <KeyboardAvoidingView
         behavior={process.env.EXPO_OS === 'ios' ? 'padding' : 'height'}
         className="flex-1"
@@ -96,7 +96,7 @@ export default function NewTransactionScreen() {
         >
           <View className="gap-5">
             <View className="gap-2">
-              <Text className="text-sm font-medium text-foreground">Type</Text>
+              <Text className="text-sm font-medium text-foreground">Loại giao dịch</Text>
               <View className="flex-row gap-2">
                 {TX_TYPE_ORDER.map((type) => {
                   const active = txType === type;
@@ -126,7 +126,7 @@ export default function NewTransactionScreen() {
             </View>
 
             <View className="gap-2">
-              <Text className="text-sm font-medium text-foreground">Amount</Text>
+              <Text className="text-sm font-medium text-foreground">Số tiền</Text>
               <View className="flex-row items-center rounded-xl border border-input bg-card px-3">
                 <Text className="text-xl font-semibold text-muted-foreground">$</Text>
                 <TextInput
@@ -141,7 +141,7 @@ export default function NewTransactionScreen() {
             </View>
 
             <View className="gap-2">
-              <Text className="text-sm font-medium text-foreground">Card</Text>
+              <Text className="text-sm font-medium text-foreground">Thẻ</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
                 <Pressable
                   onPress={() => setCardId(null)}
@@ -158,7 +158,7 @@ export default function NewTransactionScreen() {
                         : 'text-xs font-medium text-muted-foreground'
                     }
                   >
-                    No card
+                    Không dùng thẻ
                   </Text>
                 </Pressable>
                 {cards.map((card) => {
@@ -189,7 +189,7 @@ export default function NewTransactionScreen() {
             </View>
 
             <View className="gap-2">
-              <Text className="text-sm font-medium text-foreground">Category</Text>
+              <Text className="text-sm font-medium text-foreground">Danh mục</Text>
               <View className="flex-row flex-wrap gap-2">
                 {TX_CATEGORY_ORDER.map((item) => {
                   const meta = TX_CATEGORY_META[item];
@@ -225,10 +225,10 @@ export default function NewTransactionScreen() {
             </View>
 
             <View className="gap-2">
-              <Text className="text-sm font-medium text-foreground">Merchant</Text>
+              <Text className="text-sm font-medium text-foreground">Nơi giao dịch</Text>
               <TextInput
                 className="h-12 rounded-xl border border-input bg-card px-3 text-base text-foreground"
-                placeholder="Where did it happen?"
+                placeholder="Giao dịch ở đâu?"
                 placeholderTextColor="#8A9499"
                 value={merchant}
                 onChangeText={setMerchant}
@@ -237,7 +237,7 @@ export default function NewTransactionScreen() {
             </View>
 
             <View className="gap-2">
-              <Text className="text-sm font-medium text-foreground">Date</Text>
+              <Text className="text-sm font-medium text-foreground">Ngày</Text>
               <Pressable
                 onPress={() => setShowPicker((prev) => !prev)}
                 className="h-12 flex-row items-center justify-between rounded-xl border border-input bg-card px-3 active:opacity-80"
@@ -259,10 +259,10 @@ export default function NewTransactionScreen() {
             </View>
 
             <View className="gap-2">
-              <Text className="text-sm font-medium text-foreground">Note</Text>
+              <Text className="text-sm font-medium text-foreground">Ghi chú</Text>
               <TextInput
                 className="min-h-[80px] rounded-xl border border-input bg-card px-3 py-3 text-base text-foreground"
-                placeholder="Optional note"
+                placeholder="Ghi chú (không bắt buộc)"
                 placeholderTextColor="#8A9499"
                 value={note}
                 onChangeText={setNote}
@@ -283,7 +283,7 @@ export default function NewTransactionScreen() {
                 <ActivityIndicator size="small" color="#FFFFFF" />
               ) : (
                 <Text className="text-base font-semibold text-primary-foreground">
-                  Save transaction
+                  Lưu giao dịch
                 </Text>
               )}
             </Pressable>

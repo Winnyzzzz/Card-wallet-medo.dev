@@ -43,7 +43,7 @@ export default function WalletScreen() {
       setTransactions(txRows);
       setError('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load your wallet.');
+      setError(err instanceof Error ? err.message : 'Không thể tải ví của bạn.');
     }
   }, []);
 
@@ -101,15 +101,15 @@ export default function WalletScreen() {
     <View className="gap-5 pb-4">
       <View className="flex-row items-center justify-between">
         <View>
-          <Text className="text-2xl font-bold tracking-tight text-foreground">Wallet</Text>
+          <Text className="text-2xl font-bold tracking-tight text-foreground">Ví</Text>
           <Text className="text-sm text-muted-foreground">
-            {cards.length} {cards.length === 1 ? 'card' : 'cards'} saved
+            {cards.length} thẻ đã lưu
           </Text>
         </View>
         <Pressable
           onPress={() => router.push('/(app)/cards/new')}
           className="h-11 w-11 items-center justify-center rounded-full bg-primary active:opacity-80"
-          accessibilityLabel="Add a new card"
+          accessibilityLabel="Thêm thẻ mới"
         >
           <Plus size={20} className="text-primary-foreground" />
         </Pressable>
@@ -122,14 +122,14 @@ export default function WalletScreen() {
         style={{ borderRadius: 20, padding: 20 }}
       >
         <Text className="text-[11px] font-semibold uppercase tracking-widest text-white/60">
-          Total balance
+          Tổng số dư
         </Text>
         <Text className="mt-1 text-3xl font-bold text-white">{formatCurrency(totalBalance)}</Text>
         <View className="mt-4 flex-row items-center gap-2">
           <View className="flex-row items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1">
             <TrendingDown size={12} color="#00C48C" />
             <Text className="text-[11px] font-medium text-white/85">
-              {formatCurrency(monthSpent)} spent this month
+              Đã chi {formatCurrency(monthSpent)} trong tháng này
             </Text>
           </View>
         </View>
@@ -139,7 +139,7 @@ export default function WalletScreen() {
         <Search size={16} className="text-muted-foreground" />
         <TextInput
           className="h-11 flex-1 text-base text-foreground"
-          placeholder="Search cards"
+          placeholder="Tìm thẻ"
           placeholderTextColor="#8A9499"
           value={query}
           onChangeText={setQuery}
@@ -147,7 +147,7 @@ export default function WalletScreen() {
           autoCorrect={false}
         />
         {query ? (
-          <Pressable onPress={() => setQuery('')} hitSlop={10} accessibilityLabel="Clear search">
+          <Pressable onPress={() => setQuery('')} hitSlop={10} accessibilityLabel="Xóa tìm kiếm">
             <X size={16} className="text-muted-foreground" />
           </Pressable>
         ) : null}
@@ -159,7 +159,7 @@ export default function WalletScreen() {
         contentContainerStyle={{ gap: 8, paddingRight: 4 }}
       >
         <FilterChip
-          label="All"
+          label="Tất cả"
           active={activeType === 'all'}
           onPress={() => setActiveType('all')}
         />
@@ -209,17 +209,17 @@ export default function WalletScreen() {
           <View className="items-center gap-3 py-12">
             <Text className="text-center text-sm text-destructive">{error}</Text>
             <Pressable onPress={onRefresh} className="rounded-lg bg-primary px-5 py-2.5">
-              <Text className="text-sm font-semibold text-primary-foreground">Retry</Text>
+              <Text className="text-sm font-semibold text-primary-foreground">Thử lại</Text>
             </Pressable>
           </View>
         ) : (
           <EmptyState
             icon={CreditCard}
-            title={cards.length === 0 ? 'Your wallet is empty' : 'No cards match your filters'}
+            title={cards.length === 0 ? 'Ví của bạn đang trống' : 'Không có thẻ nào phù hợp'}
             description={
               cards.length === 0
-                ? 'Add your first card to start paying, collecting points and storing tickets.'
-                : 'Try a different search term or card type.'
+                ? 'Thêm thẻ đầu tiên để bắt đầu thanh toán, tích điểm và lưu vé.'
+                : 'Hãy thử từ khóa hoặc loại thẻ khác.'
             }
             action={
               cards.length === 0 ? (
@@ -228,7 +228,7 @@ export default function WalletScreen() {
                   className="mt-2 flex-row items-center gap-2 rounded-xl bg-primary px-5 py-3 active:opacity-80"
                 >
                   <Plus size={16} className="text-primary-foreground" />
-                  <Text className="text-sm font-semibold text-primary-foreground">Add a card</Text>
+                  <Text className="text-sm font-semibold text-primary-foreground">Thêm thẻ</Text>
                 </Pressable>
               ) : null
             }

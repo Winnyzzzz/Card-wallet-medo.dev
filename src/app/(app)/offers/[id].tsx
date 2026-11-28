@@ -27,9 +27,9 @@ export default function OfferDetailScreen() {
       const [row, savedRows] = await Promise.all([getOffer(id), listSavedOffers()]);
       setOffer(row);
       setSaved(savedRows.some((item) => item.offer_id === id));
-      setError(row ? '' : 'This offer is no longer available.');
+      setError(row ? '' : 'Ưu đãi này không còn khả dụng.');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load this offer.');
+      setError(err instanceof Error ? err.message : 'Không thể tải ưu đãi này.');
     }
   }, [id]);
 
@@ -58,7 +58,7 @@ export default function OfferDetailScreen() {
         setSaved(true);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not update your saved offers.');
+      setError(err instanceof Error ? err.message : 'Không thể cập nhật ưu đãi đã lưu.');
     } finally {
       setBusy(false);
     }
@@ -82,10 +82,10 @@ export default function OfferDetailScreen() {
   if (!offer) {
     return (
       <Screen>
-        <ScreenHeader title="Offer" showBack />
+        <ScreenHeader title="Ưu đãi" showBack />
         <View className="items-center px-6 py-16">
           <Text className="text-center text-sm text-destructive">
-            {error || 'This offer is no longer available.'}
+            {error || 'Ưu đãi này không còn khả dụng.'}
           </Text>
         </View>
       </Screen>
@@ -94,7 +94,7 @@ export default function OfferDetailScreen() {
 
   return (
     <Screen>
-      <ScreenHeader title="Offer" showBack />
+      <ScreenHeader title="Ưu đãi" showBack />
       <ScrollView
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 40 }}
         contentInsetAdjustmentBehavior="automatic"
@@ -112,7 +112,7 @@ export default function OfferDetailScreen() {
 
         <View className="mt-5 rounded-2xl border border-border bg-card p-4">
           <Text className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-            Promo code
+            Mã giảm giá
           </Text>
           <View className="mt-2 flex-row items-center justify-between gap-3">
             <Text className="text-lg font-bold tracking-[2px] text-foreground">
@@ -128,7 +128,7 @@ export default function OfferDetailScreen() {
                 <Copy size={14} className="text-foreground" />
               )}
               <Text className="text-xs font-semibold text-foreground">
-                {copied ? 'Copied' : 'Copy'}
+                {copied ? 'Đã sao chép' : 'Sao chép'}
               </Text>
             </Pressable>
           </View>
@@ -136,11 +136,11 @@ export default function OfferDetailScreen() {
 
         <View className="mt-4 rounded-2xl border border-border bg-card p-4">
           <Text className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-            Terms
+            Điều kiện áp dụng
           </Text>
           <Text className="mt-2 text-sm leading-6 text-foreground">{offer.terms || '—'}</Text>
           <Text className="mt-3 text-xs text-muted-foreground">
-            Valid until {formatDate(offer.valid_until)}
+            Có hiệu lực đến {formatDate(offer.valid_until)}
           </Text>
         </View>
 
@@ -168,7 +168,7 @@ export default function OfferDetailScreen() {
                 : 'text-base font-semibold text-primary-foreground'
             }
           >
-            {saved ? 'Saved to your wallet' : 'Save this offer'}
+            {saved ? 'Đã lưu vào ví' : 'Lưu ưu đãi này'}
           </Text>
         </Pressable>
       </ScrollView>

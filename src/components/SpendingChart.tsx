@@ -15,7 +15,7 @@ export function CategoryBreakdown({ data, total }: CategoryBreakdownProps) {
   if (data.length === 0) {
     return (
       <View className="items-center py-8">
-        <Text className="text-sm text-muted-foreground">No spending recorded for this month.</Text>
+        <Text className="text-sm text-muted-foreground">Chưa ghi nhận chi tiêu trong tháng này.</Text>
       </View>
     );
   }

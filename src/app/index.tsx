@@ -7,18 +7,18 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 const HIGHLIGHTS = [
   {
     icon: CreditCard,
-    title: 'Every card in one place',
-    description: 'Payment cards, loyalty cards, tickets, gift cards and digital keys.',
+    title: 'Mọi loại thẻ trong một nơi',
+    description: 'Thẻ thanh toán, thẻ thành viên, vé, thẻ quà tặng và chìa khóa số.',
   },
   {
     icon: Sparkles,
-    title: 'Track every transaction',
-    description: 'Log spending and see where your money goes each month.',
+    title: 'Theo dõi mọi giao dịch',
+    description: 'Ghi lại chi tiêu và biết tiền của bạn đi đâu mỗi tháng.',
   },
   {
     icon: ShieldCheck,
-    title: 'Private by default',
-    description: 'Card numbers stay masked until you choose to reveal them.',
+    title: 'Riêng tư mặc định',
+    description: 'Số thẻ luôn được ẩn cho đến khi bạn chọn hiển thị.',
   },
 ];
 
@@ -76,14 +76,14 @@ export default function LandingScreen() {
             onPress={() => router.push('/(auth)/sign-up')}
             className="h-12 flex-row items-center justify-center gap-2 rounded-xl bg-primary active:opacity-80"
           >
-            <Text className="text-base font-semibold text-primary-foreground">Create account</Text>
+            <Text className="text-base font-semibold text-primary-foreground">Tạo tài khoản</Text>
             <ArrowRight size={17} className="text-primary-foreground" />
           </Pressable>
           <Pressable
             onPress={() => router.push('/(auth)/sign-in')}
             className="h-12 items-center justify-center rounded-xl border border-border bg-card active:opacity-80"
           >
-            <Text className="text-base font-semibold text-foreground">I already have an account</Text>
+            <Text className="text-base font-semibold text-foreground">Tôi đã có tài khoản</Text>
           </Pressable>
         </View>
       </View>

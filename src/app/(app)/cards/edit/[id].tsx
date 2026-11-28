@@ -18,7 +18,7 @@ export default function EditCardScreen() {
     try {
       const card = await getCard(id);
       if (!card) {
-        setError('This card is no longer in your wallet.');
+        setError('Thẻ này không còn trong ví của bạn.');
         return;
       }
       setValues({
@@ -34,7 +34,7 @@ export default function EditCardScreen() {
         notes: card.notes,
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load this card.');
+      setError(err instanceof Error ? err.message : 'Không thể tải thẻ này.');
     }
   }, [id]);
 
@@ -44,11 +44,11 @@ export default function EditCardScreen() {
 
   return (
     <Screen>
-      <ScreenHeader title="Edit card" subtitle="Update the details and save your changes" showBack />
+      <ScreenHeader title="Sửa thẻ" subtitle="Cập nhật thông tin và lưu thay đổi" showBack />
       {values ? (
         <CardForm
           initialValues={values}
-          submitLabel="Save changes"
+          submitLabel="Lưu thay đổi"
           onSubmit={async (input) => {
             if (!id) return;
             await updateCard(id, input);

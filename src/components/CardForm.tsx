@@ -78,21 +78,21 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
   const handleSubmit = async () => {
     const name = values.name.trim();
     if (!name) {
-      setError('Give your card a name so you can recognise it.');
+      setError('Đặt tên cho thẻ để bạn dễ nhận biết.');
       return;
     }
     const digits = values.card_number.replace(/\s+/g, '');
     if (digits && digits.length < 4) {
-      setError('Card number must have at least 4 digits.');
+      setError('Số thẻ phải có ít nhất 4 chữ số.');
       return;
     }
     if (values.expiry_date && !/^\d{2}\/\d{2}$/.test(values.expiry_date)) {
-      setError('Expiry date must use the MM/YY format.');
+      setError('Ngày hết hạn phải theo định dạng MM/YY.');
       return;
     }
     const balance = values.balance ? Number(values.balance) : 0;
     if (Number.isNaN(balance) || balance < 0) {
-      setError('Balance must be a positive number.');
+      setError('Số dư phải là số không âm.');
       return;
     }
 
@@ -112,7 +112,7 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
         notes: values.notes.trim(),
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not save this card.');
+      setError(err instanceof Error ? err.message : 'Không thể lưu thẻ này.');
     } finally {
       setSaving(false);
     }
@@ -152,10 +152,10 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
             </View>
             <View>
               <Text className="text-[17px] font-semibold text-white" numberOfLines={1}>
-                {values.name || 'Card name'}
+                {values.name || 'Tên thẻ'}
               </Text>
               <Text className="text-[11px] text-white/70" numberOfLines={1}>
-                {values.issuer || 'Issuer'}
+                {values.issuer || 'Nhà phát hành'}
               </Text>
             </View>
             <View className="gap-2">
@@ -164,19 +164,19 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
               </Text>
               <View className="flex-row items-end justify-between">
                 <View className="flex-1 pr-3">
-                  <Text className="text-[9px] uppercase tracking-wider text-white/55">Holder</Text>
+                  <Text className="text-[9px] uppercase tracking-wider text-white/55">Chủ thẻ</Text>
                   <Text className="text-[12px] font-medium text-white/90" numberOfLines={1}>
                     {values.holder_name || '—'}
                   </Text>
                 </View>
                 <View className="pr-3">
-                  <Text className="text-[9px] uppercase tracking-wider text-white/55">Expires</Text>
+                  <Text className="text-[9px] uppercase tracking-wider text-white/55">Hết hạn</Text>
                   <Text className="text-[12px] font-medium text-white/90">
                     {values.expiry_date || '—'}
                   </Text>
                 </View>
                 <View className="items-end">
-                  <Text className="text-[9px] uppercase tracking-wider text-white/55">Balance</Text>
+                  <Text className="text-[9px] uppercase tracking-wider text-white/55">Số dư</Text>
                   <Text className="text-[12px] font-semibold text-white">
                     {formatCurrency(values.balance ? Number(values.balance) : 0)}
                   </Text>
@@ -187,10 +187,10 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
         </View>
 
         <View className="mt-6 gap-5 px-4">
-          <Field label="Card name" required>
+          <Field label="Tên thẻ" required>
             <TextInput
               className="h-12 rounded-xl border border-input bg-card px-3 text-base text-foreground"
-              placeholder="Everyday Visa"
+              placeholder="Visa hàng ngày"
               placeholderTextColor="#8A9499"
               value={values.name}
               onChangeText={(text) => set('name', text)}
@@ -198,7 +198,7 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
             />
           </Field>
 
-          <Field label="Card type">
+          <Field label="Loại thẻ">
             <View className="flex-row flex-wrap gap-2">
               {CARD_TYPE_ORDER.map((type) => {
                 const typeMeta = CARD_TYPE_META[type];
@@ -233,10 +233,10 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
             </View>
           </Field>
 
-          <Field label="Issuer">
+          <Field label="Nhà phát hành">
             <TextInput
               className="h-12 rounded-xl border border-input bg-card px-3 text-base text-foreground"
-              placeholder="Bank, airline or store"
+              placeholder="Ngân hàng, hãng bay hoặc cửa hàng"
               placeholderTextColor="#8A9499"
               value={values.issuer}
               onChangeText={(text) => set('issuer', text)}
@@ -244,7 +244,7 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
             />
           </Field>
 
-          <Field label="Card number">
+          <Field label="Số thẻ">
             <TextInput
               className="h-12 rounded-xl border border-input bg-card px-3 text-base tracking-widest text-foreground"
               placeholder="0000 0000 0000 0000"
@@ -258,10 +258,10 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
 
           <View className="flex-row gap-3">
             <View className="flex-1">
-              <Field label="Holder name">
+              <Field label="Tên chủ thẻ">
                 <TextInput
                   className="h-12 rounded-xl border border-input bg-card px-3 text-base text-foreground"
-                  placeholder="ALEX NGUYEN"
+                  placeholder="NGUYEN VAN A"
                   placeholderTextColor="#8A9499"
                   value={values.holder_name}
                   onChangeText={(text) => set('holder_name', text)}
@@ -271,7 +271,7 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
               </Field>
             </View>
             <View className="w-28">
-              <Field label="Expires">
+              <Field label="Hết hạn">
                 <TextInput
                   className="h-12 rounded-xl border border-input bg-card px-3 text-base text-foreground"
                   placeholder="MM/YY"
@@ -285,7 +285,7 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
             </View>
           </View>
 
-          <Field label="Balance">
+          <Field label="Số dư">
             <TextInput
               className="h-12 rounded-xl border border-input bg-card px-3 text-base text-foreground"
               placeholder="0.00"
@@ -297,7 +297,7 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
             />
           </Field>
 
-          <Field label="Card colour">
+          <Field label="Màu thẻ">
             <View className="flex-row flex-wrap gap-3">
               {CARD_COLOR_PRESETS.map((preset) => {
                 const active = values.color_start === preset.start;
@@ -332,10 +332,10 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
             </View>
           </Field>
 
-          <Field label="Notes">
+          <Field label="Ghi chú">
             <TextInput
               className="min-h-[88px] rounded-xl border border-input bg-card px-3 py-3 text-base text-foreground"
-              placeholder="Anything you want to remember about this card"
+              placeholder="Ghi chú bất kỳ về thẻ này"
               placeholderTextColor="#8A9499"
               value={values.notes}
               onChangeText={(text) => set('notes', text)}

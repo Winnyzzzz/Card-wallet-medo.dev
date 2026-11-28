@@ -9,9 +9,9 @@ import { getProfile, updateProfile } from '@/db/api';
 import { useThemePreference, type ThemePreference } from '@/lib/theme-provider';
 
 const THEME_OPTIONS: { value: ThemePreference; label: string }[] = [
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
-  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Sáng' },
+  { value: 'dark', label: 'Tối' },
+  { value: 'system', label: 'Hệ thống' },
 ];
 
 export default function SettingsScreen() {
@@ -34,7 +34,7 @@ export default function SettingsScreen() {
         setBiometric(profile.biometric_enabled);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load your settings.');
+      setError(err instanceof Error ? err.message : 'Không thể tải cài đặt của bạn.');
     } finally {
       setLoading(false);
     }
@@ -50,13 +50,13 @@ export default function SettingsScreen() {
       await updateProfile(userId, patch);
       setError('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not save this setting.');
+      setError(err instanceof Error ? err.message : 'Không thể lưu cài đặt này.');
     }
   };
 
   return (
     <Screen>
-      <ScreenHeader title="Settings" showBack />
+      <ScreenHeader title="Cài đặt" showBack />
       {loading ? (
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator size="large" className="text-primary" />
@@ -67,10 +67,10 @@ export default function SettingsScreen() {
           contentInsetAdjustmentBehavior="automatic"
         >
           <Text className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-            Appearance
+            Giao diện
           </Text>
           <View className="rounded-2xl border border-border bg-card p-4">
-            <Text className="text-sm font-medium text-foreground">Theme</Text>
+            <Text className="text-sm font-medium text-foreground">Chủ đề</Text>
             <View className="mt-3 flex-row rounded-xl bg-secondary p-1">
               {THEME_OPTIONS.map((option) => {
                 const active = preference === option.value;
@@ -100,14 +100,14 @@ export default function SettingsScreen() {
           </View>
 
           <Text className="mb-2 mt-6 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-            Notifications
+            Thông báo
           </Text>
           <View className="rounded-2xl border border-border bg-card">
             <View className="flex-row items-center justify-between px-4 py-4">
               <View className="flex-1 pr-4">
-                <Text className="text-sm font-medium text-foreground">Offer alerts</Text>
+                <Text className="text-sm font-medium text-foreground">Thông báo ưu đãi</Text>
                 <Text className="mt-0.5 text-xs text-muted-foreground">
-                  Get notified about new deals and expiring cards.
+                  Nhận thông báo về ưu đãi mới và thẻ sắp hết hạn.
                 </Text>
               </View>
               <Switch
@@ -123,14 +123,14 @@ export default function SettingsScreen() {
           </View>
 
           <Text className="mb-2 mt-6 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-            Security
+            Bảo mật
           </Text>
           <View className="rounded-2xl border border-border bg-card">
             <View className="flex-row items-center justify-between px-4 py-4">
               <View className="flex-1 pr-4">
-                <Text className="text-sm font-medium text-foreground">Require unlock</Text>
+                <Text className="text-sm font-medium text-foreground">Yêu cầu mở khóa</Text>
                 <Text className="mt-0.5 text-xs text-muted-foreground">
-                  Ask for device authentication before revealing card numbers.
+                  Yêu cầu xác thực thiết bị trước khi hiện số thẻ.
                 </Text>
               </View>
               <Switch
@@ -149,7 +149,7 @@ export default function SettingsScreen() {
 
           <View className="mt-8 items-center gap-1">
             <Text className="text-xs font-semibold text-foreground">Pocket Wallet</Text>
-            <Text className="text-[11px] text-muted-foreground">Version 1.0.0</Text>
+            <Text className="text-[11px] text-muted-foreground">Phiên bản 1.0.0</Text>
           </View>
         </ScrollView>
       )}

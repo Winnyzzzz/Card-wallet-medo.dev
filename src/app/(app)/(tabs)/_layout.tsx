@@ -32,28 +32,28 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="wallet"
         options={{
-          title: 'Wallet',
+          title: 'Ví',
           tabBarIcon: ({ color, size }) => <Wallet size={size} color={color} />,
         }}
       />
       <Tabs.Screen
         name="transactions"
         options={{
-          title: 'Activity',
+          title: 'Giao dịch',
           tabBarIcon: ({ color, size }) => <ArrowLeftRight size={size} color={color} />,
         }}
       />
       <Tabs.Screen
         name="offers"
         options={{
-          title: 'Offers',
+          title: 'Ưu đãi',
           tabBarIcon: ({ color, size }) => <Tag size={size} color={color} />,
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
+          title: 'Hồ sơ',
           tabBarIcon: ({ color, size }) => <User size={size} color={color} />,
         }}
       />

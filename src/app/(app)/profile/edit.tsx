@@ -35,7 +35,7 @@ export default function EditProfileScreen() {
       setFullName(profile?.full_name ?? '');
       setUsername((profile?.email ?? session?.user.email ?? '').replace('@miaoda.com', ''));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load your profile.');
+      setError(err instanceof Error ? err.message : 'Không thể tải hồ sơ của bạn.');
     } finally {
       setLoading(false);
     }
@@ -49,7 +49,7 @@ export default function EditProfileScreen() {
     if (!userId) return;
     const trimmed = fullName.trim();
     if (!trimmed) {
-      setError('Enter your full name.');
+      setError('Vui lòng nhập họ và tên.');
       return;
     }
     setSaving(true);
@@ -58,7 +58,7 @@ export default function EditProfileScreen() {
       await updateProfile(userId, { full_name: trimmed });
       router.back();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not save your profile.');
+      setError(err instanceof Error ? err.message : 'Không thể lưu hồ sơ của bạn.');
     } finally {
       setSaving(false);
     }
@@ -66,7 +66,7 @@ export default function EditProfileScreen() {
 
   return (
     <Screen>
-      <ScreenHeader title="Edit profile" showBack />
+      <ScreenHeader title="Sửa hồ sơ" showBack />
       {loading ? (
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator size="large" className="text-primary" />
@@ -83,10 +83,10 @@ export default function EditProfileScreen() {
           >
             <View className="gap-5">
               <View className="gap-2">
-                <Text className="text-sm font-medium text-foreground">Full name</Text>
+                <Text className="text-sm font-medium text-foreground">Họ và tên</Text>
                 <TextInput
                   className="h-12 rounded-xl border border-input bg-card px-3 text-base text-foreground"
-                  placeholder="Your name"
+                  placeholder="Tên của bạn"
                   placeholderTextColor="#8A9499"
                   value={fullName}
                   onChangeText={setFullName}
@@ -97,12 +97,12 @@ export default function EditProfileScreen() {
               </View>
 
               <View className="gap-2">
-                <Text className="text-sm font-medium text-foreground">Username</Text>
+                <Text className="text-sm font-medium text-foreground">Tên đăng nhập</Text>
                 <View className="h-12 justify-center rounded-xl border border-border bg-secondary px-3">
                   <Text className="text-base text-muted-foreground">@{username || 'member'}</Text>
                 </View>
                 <Text className="text-xs text-muted-foreground">
-                  Your username cannot be changed.
+                  Tên đăng nhập không thể thay đổi.
                 </Text>
               </View>
 
@@ -118,7 +118,7 @@ export default function EditProfileScreen() {
                   <ActivityIndicator size="small" color="#FFFFFF" />
                 ) : (
                   <Text className="text-base font-semibold text-primary-foreground">
-                    Save changes
+                    Lưu thay đổi
                   </Text>
                 )}
               </Pressable>

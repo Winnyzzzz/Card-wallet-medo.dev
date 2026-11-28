@@ -26,7 +26,7 @@ export default function SignInScreen() {
   const handleSignIn = async () => {
     const trimmed = username.trim().toLowerCase();
     if (!trimmed || !password) {
-      setError('Enter your username and password.');
+      setError('Vui lòng nhập tên đăng nhập và mật khẩu.');
       return;
     }
 
@@ -38,12 +38,12 @@ export default function SignInScreen() {
         password,
       });
       if (signInError) {
-        setError('Incorrect username or password.');
+        setError('Tên đăng nhập hoặc mật khẩu không đúng.');
         return;
       }
       router.replace('/');
     } catch {
-      setError('Something went wrong. Please try again.');
+      setError('Đã có lỗi xảy ra. Vui lòng thử lại.');
     } finally {
       setLoading(false);
     }
@@ -60,20 +60,20 @@ export default function SignInScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <View className="mb-8 gap-2">
-          <Text className="text-3xl font-extrabold tracking-tight text-foreground">Welcome back</Text>
+          <Text className="text-3xl font-extrabold tracking-tight text-foreground">Chào mừng trở lại</Text>
           <Text className="text-base text-muted-foreground">
-            Sign in to open your wallet and your saved cards.
+            Đăng nhập để mở ví và các thẻ đã lưu của bạn.
           </Text>
         </View>
 
         <View className="gap-4">
           <View className="gap-2">
-            <Text className="text-sm font-medium text-foreground">Username</Text>
+            <Text className="text-sm font-medium text-foreground">Tên đăng nhập</Text>
             <View className="flex-row items-center gap-2 rounded-xl border border-input bg-card px-3">
               <User size={16} className="text-muted-foreground" />
               <TextInput
                 className="h-12 flex-1 text-base text-foreground"
-                placeholder="your_username"
+                placeholder="ten_dang_nhap"
                 placeholderTextColor="#8A9499"
                 value={username}
                 onChangeText={setUsername}
@@ -85,12 +85,12 @@ export default function SignInScreen() {
           </View>
 
           <View className="gap-2">
-            <Text className="text-sm font-medium text-foreground">Password</Text>
+            <Text className="text-sm font-medium text-foreground">Mật khẩu</Text>
             <View className="flex-row items-center gap-2 rounded-xl border border-input bg-card px-3">
               <Lock size={16} className="text-muted-foreground" />
               <TextInput
                 className="h-12 flex-1 text-base text-foreground"
-                placeholder="Your password"
+                placeholder="Mật khẩu của bạn"
                 placeholderTextColor="#8A9499"
                 value={password}
                 onChangeText={setPassword}
@@ -103,7 +103,7 @@ export default function SignInScreen() {
               <Pressable
                 onPress={() => setShowPassword((prev) => !prev)}
                 hitSlop={12}
-                accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+                accessibilityLabel={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
               >
                 {showPassword ? (
                   <EyeOff size={17} className="text-muted-foreground" />
@@ -125,15 +125,15 @@ export default function SignInScreen() {
             {loading ? (
               <ActivityIndicator size="small" color="#FFFFFF" />
             ) : (
-              <Text className="text-base font-semibold text-primary-foreground">Sign in</Text>
+              <Text className="text-base font-semibold text-primary-foreground">Đăng nhập</Text>
             )}
           </Pressable>
         </View>
 
         <View className="mt-8 flex-row items-center justify-center gap-1">
-          <Text className="text-sm text-muted-foreground">New to Pocket Wallet?</Text>
+          <Text className="text-sm text-muted-foreground">Chưa có tài khoản?</Text>
           <Pressable hitSlop={8} onPress={() => router.push('/(auth)/sign-up')}>
-            <Text className="text-sm font-semibold text-foreground">Create an account</Text>
+            <Text className="text-sm font-semibold text-foreground">Tạo tài khoản</Text>
           </Pressable>
         </View>
       </ScrollView>

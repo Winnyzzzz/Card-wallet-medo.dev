@@ -11,9 +11,9 @@ export default function NewCardScreen() {
 
   return (
     <Screen>
-      <ScreenHeader title="Add a card" subtitle="Fill in the details to save it to your wallet" showBack />
+      <ScreenHeader title="Thêm thẻ" subtitle="Điền thông tin để lưu thẻ vào ví" showBack />
       <CardForm
-        submitLabel="Save card"
+        submitLabel="Lưu thẻ"
         onSubmit={async (values) => {
           await createCard(values);
           router.back();

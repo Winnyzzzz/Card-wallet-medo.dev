@@ -30,7 +30,9 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+!.env.example
 
 # typescript
 *.tsbuildinfo
@@ -50,6 +52,10 @@ package.json.*
 .sync
 history/*.json
 .claude/
-.env
+
+# MeDo platform metadata
+.skills/
+tasks/
+historical_context.txt
 .env.*
 !.env.example
