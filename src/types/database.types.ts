@@ -47,6 +47,7 @@ export type Database = {
           color_end: string
           color_start: string
           created_at: string
+          cvv: string
           expiry_date: string
           holder_name: string
           id: string
@@ -64,6 +65,7 @@ export type Database = {
           color_end?: string
           color_start?: string
           created_at?: string
+          cvv?: string
           expiry_date?: string
           holder_name?: string
           id?: string
@@ -81,6 +83,7 @@ export type Database = {
           color_end?: string
           color_start?: string
           created_at?: string
+          cvv?: string
           expiry_date?: string
           holder_name?: string
           id?: string

@@ -1,5 +1,6 @@
+import * as Clipboard from 'expo-clipboard';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { Eye, EyeOff, Pencil, Pin, PinOff, Trash2 } from 'lucide-react-native';
+import { Check, Copy, Eye, EyeOff, Pencil, Pin, PinOff, Trash2 } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
@@ -41,6 +42,8 @@ export default function CardDetailScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [revealed, setRevealed] = useState(false);
+  const [cvvRevealed, setCvvRevealed] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -78,6 +81,17 @@ export default function CardDetailScreen() {
       setError(err instanceof Error ? err.message : 'Không thể cập nhật thẻ này.');
     } finally {
       setBusy(false);
+    }
+  };
+
+  const handleCopyNumber = async () => {
+    if (!card?.card_number) return;
+    try {
+      await Clipboard.setStringAsync(card.card_number);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setError('Không thể sao chép số thẻ.');
     }
   };
 
@@ -178,6 +192,44 @@ export default function CardDetailScreen() {
           <InfoRow
             label="Số thẻ"
             value={revealed ? groupCardNumber(card.card_number) || '—' : maskCardNumber(card.card_number)}
+            action={
+              <View className="flex-row items-center gap-1.5">
+                {copied ? (
+                  <Text className="text-[11px] font-medium text-primary">Đã sao chép</Text>
+                ) : null}
+                <Pressable
+                  onPress={handleCopyNumber}
+                  disabled={!card.card_number}
+                  className="h-8 w-8 items-center justify-center rounded-full bg-secondary active:opacity-70"
+                  accessibilityLabel="Sao chép số thẻ"
+                >
+                  {copied ? (
+                    <Check size={14} className="text-primary" />
+                  ) : (
+                    <Copy size={14} className="text-muted-foreground" />
+                  )}
+                </Pressable>
+              </View>
+            }
+          />
+          <InfoRow
+            label="CVV/CVC"
+            value={card.cvv ? (cvvRevealed ? card.cvv : '•••') : '—'}
+            action={
+              card.cvv ? (
+                <Pressable
+                  onPress={() => setCvvRevealed((prev) => !prev)}
+                  className="h-8 w-8 items-center justify-center rounded-full bg-secondary active:opacity-70"
+                  accessibilityLabel={cvvRevealed ? 'Ẩn CVV' : 'Hiện CVV'}
+                >
+                  {cvvRevealed ? (
+                    <EyeOff size={14} className="text-muted-foreground" />
+                  ) : (
+                    <Eye size={14} className="text-muted-foreground" />
+                  )}
+                </Pressable>
+              ) : null
+            }
           />
           <InfoRow label="Chủ thẻ" value={card.holder_name || '—'} />
           <InfoRow label="Hết hạn" value={card.expiry_date || '—'} />
@@ -216,7 +268,7 @@ export default function CardDetailScreen() {
           className="mt-3 flex-row items-center justify-center gap-2 rounded-xl border border-destructive/30 bg-destructive/5 py-3 active:opacity-70"
         >
           <Trash2 size={15} className="text-destructive" />
-          <Text className="text-sm font-semibold text-destructive">Remove card</Text>
+          <Text className="text-sm font-semibold text-destructive">Xóa thẻ</Text>
         </Pressable>
       </ScrollView>
 
@@ -225,7 +277,7 @@ export default function CardDetailScreen() {
           <AlertDialogHeader>
             <AlertDialogTitle>Xóa thẻ này?</AlertDialogTitle>
             <AlertDialogDescription>
-              {card.name} will be removed from your wallet. Past transactions stay in your history.
+              {card.name} sẽ bị xóa khỏi ví. Các giao dịch trước đây vẫn được giữ trong lịch sử.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -247,11 +299,13 @@ function InfoRow({
   value,
   icon: Icon,
   last,
+  action,
 }: {
   label: string;
   value: string;
   icon?: React.ComponentType<{ size?: number; className?: string }>;
   last?: boolean;
+  action?: React.ReactNode;
 }) {
   return (
     <View
@@ -265,9 +319,12 @@ function InfoRow({
         {Icon ? <Icon size={14} className="text-muted-foreground" /> : null}
         <Text className="text-sm text-muted-foreground">{label}</Text>
       </View>
-      <Text className="max-w-[60%] text-right text-sm font-medium text-foreground" numberOfLines={1}>
-        {value}
-      </Text>
+      <View className="flex-1 flex-row items-center justify-end gap-2">
+        <Text className="shrink text-right text-sm font-medium text-foreground" numberOfLines={1}>
+          {value}
+        </Text>
+        {action}
+      </View>
     </View>
   );
 }

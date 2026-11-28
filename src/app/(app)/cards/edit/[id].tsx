@@ -26,6 +26,7 @@ export default function EditCardScreen() {
         card_type: card.card_type,
         issuer: card.issuer,
         card_number: card.card_number,
+        cvv: card.cvv,
         holder_name: card.holder_name,
         expiry_date: card.expiry_date,
         balance: card.balance ? String(Number(card.balance)) : '',

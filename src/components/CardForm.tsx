@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { Check } from 'lucide-react-native';
+import { Check, Eye, EyeOff } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -22,6 +22,7 @@ export type CardFormValues = {
   card_type: CardType;
   issuer: string;
   card_number: string;
+  cvv: string;
   holder_name: string;
   expiry_date: string;
   balance: string;
@@ -35,6 +36,7 @@ export const EMPTY_CARD_FORM: CardFormValues = {
   card_type: 'payment',
   issuer: '',
   card_number: '',
+  cvv: '',
   holder_name: '',
   expiry_date: '',
   balance: '',
@@ -60,6 +62,7 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
   const [values, setValues] = useState<CardFormValues>(initialValues ?? EMPTY_CARD_FORM);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [cvvVisible, setCvvVisible] = useState(false);
 
   const previewWidth = width - 32;
   const previewHeight = Math.round(previewWidth / 1.586);
@@ -104,6 +107,7 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
         card_type: values.card_type,
         issuer: values.issuer.trim(),
         card_number: digits,
+        cvv: values.cvv.replace(/[^0-9]/g, '').slice(0, 4),
         holder_name: values.holder_name.trim(),
         expiry_date: values.expiry_date,
         balance,
@@ -255,6 +259,42 @@ export function CardForm({ initialValues, submitLabel, onSubmit }: CardFormProps
               returnKeyType="next"
             />
           </Field>
+
+          <View className="flex-row gap-3">
+            <View className="w-32">
+              <Field label="CVV/CVC">
+                <View className="h-12 flex-row items-center rounded-xl border border-input bg-card">
+                  <TextInput
+                    className="h-12 flex-1 px-3 text-base text-foreground"
+                    placeholder="123"
+                    placeholderTextColor="#8A9499"
+                    value={values.cvv}
+                    onChangeText={(text) => set('cvv', text.replace(/[^0-9]/g, '').slice(0, 4))}
+                    keyboardType="number-pad"
+                    secureTextEntry={!cvvVisible}
+                    maxLength={4}
+                    returnKeyType="next"
+                  />
+                  <Pressable
+                    onPress={() => setCvvVisible((prev) => !prev)}
+                    className="h-12 w-10 items-center justify-center active:opacity-70"
+                    accessibilityLabel={cvvVisible ? 'Ẩn CVV' : 'Hiện CVV'}
+                  >
+                    {cvvVisible ? (
+                      <EyeOff size={15} className="text-muted-foreground" />
+                    ) : (
+                      <Eye size={15} className="text-muted-foreground" />
+                    )}
+                  </Pressable>
+                </View>
+              </Field>
+            </View>
+            <View className="flex-1 justify-center pt-6">
+              <Text className="text-xs leading-4 text-muted-foreground">
+                3-4 chữ số ở mặt sau thẻ
+              </Text>
+            </View>
+          </View>
 
           <View className="flex-row gap-3">
             <View className="flex-1">

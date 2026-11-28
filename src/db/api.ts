@@ -61,6 +61,7 @@ export type CardInput = {
   card_type: CardType;
   issuer: string;
   card_number: string;
+  cvv: string;
   holder_name: string;
   expiry_date: string;
   balance: number;

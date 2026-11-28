@@ -1,12 +1,12 @@
 # Tài liệu Yêu cầu Sản phẩm (PRD)
 
 ## 1. Tổng quan ứng dụng
-- Tên ứng dụng: Ví Kỹ Thuật Số (Digital Wallet App)
+- Tên ứng dụng: Pocket Wallet
 - Mô tả: Ứng dụng di động giúp người dùng lưu trữ, quản lý tập trung các loại thẻ (thanh toán, thành viên, vé, thẻ quà tặng, giấy tờ, khóa số), theo dõi lịch sử giao dịch, thống kê chi tiêu cá nhân và lưu trữ các ưu đãi giảm giá.
 
 ## 2. Người dùng và bối cảnh sử dụng
 - Người dùng mục tiêu: Cá nhân có nhu cầu số hóa các loại thẻ vật lý, quản lý giao dịch và theo dõi chi tiêu tập trung trên thiết bị di động.
-- Bối cảnh sử dụng: Người dùng cần xuất trình mã thẻ/vé nhanh chóng khi thanh toán, mua sắm, tích điểm hoặc kiểm tra tình hình tài chính cá nhân.
+- Bối cảnh sử dụng: Người dùng cần xuất trình mã thẻ/vé, sao chép nhanh số thẻ khi thanh toán trực tuyến, tra cứu mã bảo mật CVV an toàn, hoặc kiểm tra tình hình tài chính cá nhân.
 
 ## 3. Cấu trúc màn hình và tính năng
 
@@ -45,16 +45,18 @@
   - Tìm kiếm thẻ theo tên hoặc thông tin liên quan.
   - Ghim thẻ yêu thích lên vị trí ưu tiên.
 - Thêm thẻ mới:
-  - Nhập thông tin thẻ bao gồm: Tên thẻ, loại thẻ, số thẻ, tên chủ thẻ, ngày hết hạn, ghi chú.
+  - Nhập thông tin thẻ bao gồm: Tên thẻ, loại thẻ, số thẻ, mã CVV/CVC (mã bảo mật), tên chủ thẻ, ngày hết hạn, ghi chú.
   - Lựa chọn màu sắc/gradient hiển thị cho thẻ.
   - Lưu thông tin thẻ vào ví.
 - Chi tiết thẻ:
   - Hiển thị đầy đủ thông tin thẻ và màu sắc tương ứng.
+  - Hiển thị số thẻ với tính năng ẩn/hiện để bảo mật.
+  - Nút sao chép (copy) đặt cạnh số thẻ: cho phép sao chép nhanh số thẻ vào bộ nhớ tạm (clipboard) kèm thông báo phản hồi trực quan khi sao chép thành công.
+  - Hiển thị mã CVV ở trạng thái ẩn mặc định (dạng dấu sao), kèm nút bật/tắt để ẩn hoặc hiện giá trị thực.
   - Hiển thị mã vạch/mã QR của thẻ phục vụ quét mã.
-  - Tính năng ẩn/hiện số thẻ để bảo mật.
   - Nút chuyển đến màn hình Chỉnh sửa thẻ hoặc Xóa thẻ khỏi ví.
 - Chỉnh sửa thẻ:
-  - Cập nhật các thông tin của thẻ đã lưu và lưu lại thay đổi.
+  - Cập nhật các thông tin của thẻ đã lưu (bao gồm số thẻ, mã CVV, ngày hết hạn, tên chủ thẻ, ghi chú, màu sắc) và lưu lại thay đổi.
 
 #### 3.2.3 Tab Giao dịch (Transactions)
 - Lịch sử giao dịch:
@@ -82,8 +84,9 @@
 - Đăng xuất: Đăng xuất khỏi tài khoản trên thiết bị.
 
 ## 4. Quy tắc nghiệp vụ và logic cốt lõi
-- Dữ liệu thẻ và giao dịch được liên kết trực tiếp với tài khoản người dùng và lưu trữ phía máy chủ.
-- Số thẻ mặc định được che một phần khi hiển thị ở màn hình chi tiết, chỉ hiển thị đầy đủ khi người dùng chọn hiển thị.
+- Dữ liệu thẻ (bao gồm mã CVV) và giao dịch được liên kết trực tiếp với tài khoản người dùng và lưu trữ phía máy chủ an toàn.
+- Số thẻ và mã CVV mặc định hiển thị ở trạng thái che giấu tại màn hình chi tiết, chỉ hiển thị đầy đủ khi người dùng chủ động nhấn nút hiển thị.
+- Nút sao chép số thẻ sao chép toàn bộ chuỗi số thẻ đầy đủ vào clipboard và hiển thị thông báo phản hồi (toast/thông báo nhanh).
 - Khi xóa một thẻ khỏi ví, các bản ghi giao dịch lịch sử đã gắn với thẻ đó vẫn được giữ nguyên dữ liệu số tiền và thời gian nhưng cập nhật trạng thái thẻ tương ứng.
 - Thẻ được ghim yêu thích luôn hiển thị ở đầu danh sách thẻ trong Tab Ví.
 - Thống kê chi tiêu tháng tự động tổng hợp dựa trên tất cả các giao dịch phát sinh trong khoảng thời gian của tháng được chọn.
@@ -95,15 +98,16 @@
 | Đăng ký với số điện thoại đã tồn tại | Hệ thống từ chối đăng ký và hiển thị thông báo số điện thoại đã được sử dụng |
 | Nhập sai thông tin đăng nhập | Thông báo lỗi không chính xác thông tin tài khoản hoặc mật khẩu |
 | Bỏ trống các trường bắt buộc khi thêm thẻ/giao dịch | Hệ thống báo lỗi tại các trường bắt buộc và không cho phép lưu |
+| Sao chép số thẻ khi chưa tải xong dữ liệu | Vô hiệu hóa nút sao chép đến khi dữ liệu thẻ được tải thành công |
 | Danh sách thẻ hoặc giao dịch rỗng | Hiển thị trạng thái trống và gợi ý người dùng thêm thẻ/giao dịch mới |
 | Xóa thẻ đang có giao dịch liên kết | Hiển thị xác nhận cảnh báo trước khi tiến hành xóa thẻ khỏi ví |
 
 ## 6. Tiêu chuẩn nghiệm thu (Acceptance Criteria)
 1. Người dùng có thể đăng ký tài khoản mới bằng số điện thoại và đăng nhập thành công vào ứng dụng.
-2. Người dùng có thể tạo mới thẻ với đầy đủ thông tin, chọn màu sắc và hiển thị thẻ vừa tạo trong Tab Ví.
-3. Người dùng có thể xem chi tiết thẻ, chuyển đổi trạng thái ẩn/hiện số thẻ và xem mã QR/mã vạch của thẻ.
+2. Người dùng có thể tạo mới thẻ với đầy đủ thông tin (bao gồm mã CVV), chọn màu sắc và lưu trữ thành công.
+3. Người dùng có thể xem chi tiết thẻ, chuyển đổi trạng thái ẩn/hiện số thẻ, ẩn/hiện mã CVV và sử dụng nút sao chép số thẻ với phản hồi thông báo thành công.
 4. Người dùng có thể lọc danh sách thẻ theo loại và ghim thẻ yêu thích lên đầu danh sách.
-5. Người dùng có thể chỉnh sửa thông tin thẻ và xóa thẻ thành công.
+5. Người dùng có thể chỉnh sửa thông tin thẻ (bao gồm CVV) và xóa thẻ khỏi ví thành công.
 6. Người dùng có thể tạo bản ghi giao dịch mới và xem lại lịch sử giao dịch trong Tab Giao dịch.
 7. Người dùng có thể xem biểu đồ thống kê chi tiêu theo danh mục và tổng chi tiêu theo tháng.
 8. Người dùng có thể duyệt danh sách ưu đãi và lưu ưu đãi vào danh sách cá nhân.
