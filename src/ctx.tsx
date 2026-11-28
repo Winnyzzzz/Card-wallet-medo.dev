@@ -20,15 +20,29 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const appState = useRef(AppState.currentState);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      setIsLoading(false);
-    });
+    let active = true;
+
+    // Nếu getSession() lỗi hoặc treo, vẫn phải thoát trạng thái tải để tránh màn hình trắng
+    const stopLoading = () => {
+      if (active) setIsLoading(false);
+    };
+
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (!active) return;
+        setSession(data.session ?? null);
+        setIsLoading(false);
+      })
+      .catch(stopLoading);
+
+    const fallbackTimer = setTimeout(stopLoading, 8000);
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_, session) => {
       setSession(session);
+      setIsLoading(false);
     });
 
     // iOS/Android 后台时 JS 线程挂起，autoRefreshToken 定时器停止，回前台需手动续期
@@ -44,6 +58,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     });
 
     return () => {
+      active = false;
+      clearTimeout(fallbackTimer);
       subscription.unsubscribe();
       appStateSubscription.remove();
     };

@@ -46,10 +46,10 @@ export default function LandingScreen() {
         </View>
 
         <Text className="text-4xl font-extrabold leading-[44px] tracking-tight text-foreground">
-          Your wallet,{'\n'}beautifully digital.
+          Ví của bạn,{'\n'}gọn trong một chạm.
         </Text>
         <Text className="mt-4 text-base leading-6 text-muted-foreground">
-          Store your cards, tickets and passes in one secure place — and keep your spending in view.
+          Lưu thẻ, vé và giấy tờ ở một nơi an toàn — và luôn nắm rõ chi tiêu của bạn.
         </Text>
 
         <View className="mt-10 gap-5">
