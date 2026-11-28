@@ -1,4 +1,3 @@
-import * as Clipboard from 'expo-clipboard';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Check, Copy, Eye, EyeOff, Pencil, Pin, PinOff, Trash2 } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
@@ -29,6 +28,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { deleteCard, getCard, setCardPinned } from '@/db/api';
 import { CARD_TYPE_META } from '@/lib/cardMeta';
+import { copyToClipboard } from '@/lib/clipboard';
 import { formatCurrency, formatDate, groupCardNumber, maskCardNumber } from '@/lib/format';
 import type { Card } from '@/types/types';
 
@@ -86,13 +86,13 @@ export default function CardDetailScreen() {
 
   const handleCopyNumber = async () => {
     if (!card?.card_number) return;
-    try {
-      await Clipboard.setStringAsync(card.card_number);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
+    const ok = await copyToClipboard(card.card_number);
+    if (!ok) {
       setError('Không thể sao chép số thẻ.');
+      return;
     }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   };
 
   const handleDelete = async () => {

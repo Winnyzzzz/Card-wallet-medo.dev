@@ -1,4 +1,3 @@
-import * as Clipboard from 'expo-clipboard';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Bookmark, BookmarkCheck, Check, Copy } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
@@ -6,6 +5,7 @@ import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Screen } from '@/components/Screen';
+import { copyToClipboard } from '@/lib/clipboard';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { getOffer, listSavedOffers, saveOffer, unsaveOffer } from '@/db/api';
 import { formatDate } from '@/lib/format';
@@ -66,7 +66,7 @@ export default function OfferDetailScreen() {
 
   const copyCode = async () => {
     if (!offer) return;
-    await Clipboard.setStringAsync(offer.promo_code);
+    await copyToClipboard(offer.promo_code);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
